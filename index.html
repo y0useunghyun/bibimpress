@@ -219,6 +219,12 @@
     </section>
   </main>
 
+  <details class="pdf">
+    <summary>PDF</summary>
+    버튼을 누르면 바로 pdf 저장됩니다 조심하세요
+    <a href="media/pdf/bibimpress-web.pdf" download="비빔프레스.pdf">저장</a>
+  </details>
+
   <script>
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('video').forEach((video) => {
@@ -226,6 +232,11 @@
         video.pause();
       });
     }
+
+    document.querySelector('.pdf a').addEventListener('click', ({ currentTarget }) => {
+      const shape = document.documentElement.clientWidth <= 768 ? 'phone' : 'web';
+      currentTarget.href = `media/pdf/bibimpress-${shape}.pdf`;
+    });
   </script>
   <template id="comment-form">
     <details>

@@ -5,3 +5,4 @@
 .git
 README.md
 schema.sql
+make-pdf.mjs

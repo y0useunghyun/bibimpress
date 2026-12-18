@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  container-type: inline-size;
+}
+
 body {
   margin: 1rem;
   font-family: "jjjgothic", sans-serif;
@@ -47,6 +51,36 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: 1fr minmax(0, 3fr);
   gap: 2rem;
+  min-height: calc(100svh - 2rem);
+}
+
+.home nav,
+.pdf {
+  grid-area: 1 / 1;
+}
+
+.pdf {
+  position: sticky;
+  bottom: 1rem;
+  align-self: end;
+  justify-self: start;
+  font-size: 0.8rem;
+}
+
+.pdf summary {
+  width: fit-content;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+
+.pdf summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdf[open] summary {
+  text-decoration: none;
 }
 
 .home nav {
@@ -311,9 +345,18 @@ body:has(#doing:target) [href="#doing"] {
   vertical-align: middle;
 }
 
-@media (max-width: 48rem) {
+@container (max-width: 48rem) {
   .home {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pdf {
+    position: static;
+    align-self: start;
+    margin-top: auto;
+    padding-top: 2rem;
   }
 
   .photos :not(:checked) + :is(img, video) {
@@ -325,5 +368,24 @@ body:has(#doing:target) [href="#doing"] {
     flex-flow: row wrap;
     gap: 0 1rem;
     margin-bottom: 2rem;
+  }
+}
+
+@media print {
+  body {
+    min-height: 0;
+    margin: 0;
+  }
+
+  .home nav {
+    position: static;
+  }
+
+  .pdf {
+    position: static;
+  }
+
+  .photos label {
+    break-inside: avoid;
   }
 }
