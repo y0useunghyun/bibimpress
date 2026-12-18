@@ -190,19 +190,30 @@
 
     <section id="doing">
       <h2>활동</h2>
-      <ul>
-        <li><a href="work.html#w1">비빔밥을 해 먹는다</a></li>
-        <li><a href="work.html#w2">책을 만든다</a></li>
-        <li><a href="work.html#w3">만든 책을 한 달에 한 번 나눠 본다</a></li>
-      </ul>
+      <details>
+        <summary class="gochujang">비빔밥을 해 먹는다.</summary>
+        <div class="photos">
+          <label><input type="checkbox" aria-label="영상 크게 보기"><video src="media/bibim.mp4" poster="media/bibim-poster.jpg" autoplay muted loop playsinline width="1280" height="578" aria-label="비빔밥데이 영상"></video></label>
+        </div>
+        <span class="gochujang">학교 친구들끼리 비빔밥을 해 먹던 비빔밥데이. 비빔프레스는 여기서 시작했다.</span>
+      </details>
+      <details>
+        <summary class="spinach">책을 만든다.</summary>
+        <span class="spinach">각자 만들고 싶은 책을 만든다.</span>
+      </details>
+      <details>
+        <summary class="carrot">만든 책을 한 달에 한 번 나눠 본다.</summary>
+        <span class="carrot">한 달에 한 번, 그동안 만든 책을 가져와 서로 보여준다.</span>
+      </details>
     </section>
   </main>
 
   <script>
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const video = document.querySelector('video');
-      video.removeAttribute('autoplay');
-      video.pause();
+      document.querySelectorAll('video').forEach((video) => {
+        video.removeAttribute('autoplay');
+        video.pause();
+      });
     }
   </script>
   <template id="comment-form">
