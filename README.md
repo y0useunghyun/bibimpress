@@ -5,7 +5,7 @@
 주소 두 곳, 내용과 저장소는 같다. 고치면 둘 다 올린다.
 
 - https://bibimpress.vercel.app — 이 폴더에서 `npx vercel deploy --prod`
-- https://y0useunghyun.github.io/bibimpress-v2/ — `git push`
+- https://youseunghyun.com/bibimpress/ — `git push`
 
 ## 페이지
 
