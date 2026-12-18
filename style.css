@@ -47,6 +47,7 @@ summary:focus-visible {
 .spinach { color: #2f6b2b; }
 .carrot { color: #d96a00; }
 .yolk { color: #b88900; }
+.seaweed { color: #1d6a72; }
 
 .home {
   display: grid;
@@ -359,7 +360,6 @@ body:has(#guest:target) [href="#guest"] {
 
 #doing details > img {
   display: block;
-  width: 314px;
   max-width: 100%;
   height: auto;
 }
