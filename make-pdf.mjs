@@ -72,8 +72,10 @@ const bind = async (height, isWide) => {
     video.replaceWith(still);
   }
   const photos = [...document.images];
-  photos.forEach((photo) => { photo.loading = 'eager'; });
-  await Promise.all(photos.map(loaded));
+  for (const photo of photos) {
+    photo.loading = 'eager';
+    await loaded(photo);
+  }
   for (const photo of photos.filter(({ src }) => src.endsWith('.webp'))) {
     const canvas = document.createElement('canvas');
     canvas.width = photo.naturalWidth;

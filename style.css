@@ -46,6 +46,7 @@ summary:focus-visible {
 .gochujang { color: #d92b12; }
 .spinach { color: #2f6b2b; }
 .carrot { color: #d96a00; }
+.yolk { color: #b88900; }
 
 .home {
   display: grid;
@@ -354,6 +355,13 @@ body:has(#guest:target) [href="#guest"] {
 
 #guest output {
   grid-column: 1 / -1;
+}
+
+#doing details > img {
+  display: block;
+  width: 314px;
+  max-width: 100%;
+  height: auto;
 }
 
 #people a {
