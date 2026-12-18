@@ -61,20 +61,41 @@ const remember = (name) => {
   }
 };
 
-const prepareForm = (details, save) => {
-  const form = details.querySelector('form');
+const growAreas = (form) => {
+  if (CSS.supports('field-sizing', 'content')) return;
+  form.querySelectorAll('textarea').forEach((area) => {
+    area.style.height = 'auto';
+    area.style.height = `${area.scrollHeight + area.offsetHeight - area.clientHeight}px`;
+  });
+};
+
+const onSubmit = (form, save) => {
   const button = form.querySelector('button');
   const status = form.querySelector('output');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      await save(form.elements, (message) => { status.textContent = message; });
+      form.reset();
+      form.dispatchEvent(new Event('input'));
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = MESSAGES[error.message] || '못 올렸어요. 다시 눌러주세요.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+};
+
+const prepareForm = (details, save) => {
+  const form = details.querySelector('form');
   form.elements.name.append(...Object.keys(COLORS).map((name) => element('option', { textContent: name })));
   const mix = () => {
     const { name, title, cover, pages } = form.elements;
     form.className = COLORS[name.value] || '';
-    if (!CSS.supports('field-sizing', 'content')) {
-      form.querySelectorAll('textarea').forEach((area) => {
-        area.style.height = 'auto';
-        area.style.height = `${area.scrollHeight}px`;
-      });
-    }
+    growAreas(form);
     if (!title) return;
     form.querySelector('.subject').textContent = name.value && !endsWithConsonant(name.value) ? '는' : '은';
     form.querySelector('.object').textContent = title.value && !endsWithConsonant(title.value) ? '를' : '을';
@@ -88,21 +109,10 @@ const prepareForm = (details, save) => {
     form.elements.name.value ||= saved().name || '';
     mix();
   });
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    button.disabled = true;
-    status.textContent = '';
-    try {
-      await save(form.elements, (message) => { status.textContent = message; });
-      remember(form.elements.name.value);
-      form.reset();
-      status.textContent = '';
-      details.open = false;
-    } catch (error) {
-      status.textContent = MESSAGES[error.message] || '못 올렸어요. 다시 눌러주세요.';
-    } finally {
-      button.disabled = false;
-    }
+  onSubmit(form, async (fields, report) => {
+    await save(fields, report);
+    remember(fields.name.value);
+    details.open = false;
   });
 };
 
@@ -189,6 +199,36 @@ const saveBook = async ({ name, title, author, publisher, cover, pages, body }, 
   added.scrollIntoView({ block: 'nearest' });
 };
 
+const addGuest = ({ id, name, body }) => {
+  const palette = Object.values(COLORS);
+  document.querySelector('#guest form').after(
+    element('p', { className: palette[id % palette.length], textContent: `${name}: ${body}` }),
+  );
+};
+
+const startGuestbook = async () => {
+  const form = document.querySelector('#guest form');
+  const { name: nameInput, body: area } = form.elements;
+  const { size } = nameInput;
+  const { cols } = area;
+  form.addEventListener('input', () => {
+    nameInput.size = Math.max(size, nameInput.value.length * 2);
+    area.cols = Math.max(cols, area.value.length * 2);
+    growAreas(form);
+  });
+  onSubmit(form, async ({ name, body }) => {
+    const guest = { name: oneLine(name.value), body: oneLine(body.value) };
+    const id = await call('add_guest', { p_name: guest.name, p_body: guest.body });
+    addGuest({ ...guest, id });
+  });
+  try {
+    const guests = await request('rest/v1/guestbook?select=id,name,body&order=id');
+    guests.forEach(addGuest);
+  } catch {
+    form.after('방명록을 불러오지 못했어요.');
+  }
+};
+
 const start = async () => {
   document.querySelectorAll('#reading details[id]').forEach(addCommentForm);
   prepareForm(document.querySelector('.add details'), saveBook);
@@ -206,3 +246,4 @@ const start = async () => {
 };
 
 start();
+startGuestbook();

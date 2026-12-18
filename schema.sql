@@ -126,3 +126,35 @@ values ('books', 'books', true, 2097152, array['image/jpeg']);
 
 create policy "book_photos_add" on storage.objects for insert to anon
 with check (bucket_id = 'books' and public.can_upload_book_photo(name));
+
+create table public.guestbook (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(btrim(name)) between 1 and 20),
+  body text not null check (char_length(btrim(body)) between 1 and 500),
+  created_at timestamptz not null default now()
+);
+
+alter table public.guestbook enable row level security;
+create policy "guestbook_read" on public.guestbook for select to anon using (true);
+revoke all on public.guestbook from anon, authenticated;
+grant select on public.guestbook to anon;
+
+create function public.add_guest(p_name text, p_body text)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id bigint;
+begin
+  if (select count(*) from public.guestbook where created_at > now() - interval '10 minutes') >= 60 then
+    raise exception 'slow_down';
+  end if;
+  insert into public.guestbook (name, body) values (btrim(p_name), btrim(p_body)) returning id into v_id;
+  return v_id;
+end;
+$$;
+
+revoke all on function public.add_guest(text, text) from public, anon, authenticated;
+grant execute on function public.add_guest(text, text) to anon;

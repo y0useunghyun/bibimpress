@@ -147,7 +147,8 @@ const bind = async (height, isWide) => {
   walk('reading');
   add('reading', (section) => { section.querySelector('.add details').open = true; });
   walk('doing');
-  add('doing', save);
+  add('guest');
+  add('guest', save);
 
   document.body.className = '';
   document.body.replaceChildren(...pages);

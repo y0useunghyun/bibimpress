@@ -103,6 +103,7 @@ summary:focus-visible {
 .home nav [href="#people"] { color: #d96a00; }
 .home nav [href="#reading"] { color: #2f7d2b; }
 .home nav [href="#doing"] { color: #3b4cc0; }
+.home nav [href="#guest"] { color: #8e2a6b; }
 
 .home section {
   display: none;
@@ -128,7 +129,8 @@ body:has(#about:target) [href="#about"],
 body:not(:has(section:target)) [href="#about"],
 body:has(#people:target) [href="#people"],
 body:has(#reading:target) [href="#reading"],
-body:has(#doing:target) [href="#doing"] {
+body:has(#doing:target) [href="#doing"],
+body:has(#guest:target) [href="#guest"] {
   text-decoration: none;
 }
 
@@ -241,16 +243,17 @@ body:has(#doing:target) [href="#doing"] {
   margin-top: 1lh;
 }
 
-#reading form {
+:is(#reading, #guest) form {
   margin-block: 0.5lh;
 }
 
-#reading :is(select, input, textarea, button) {
+
+:is(#reading, #guest) :is(select, input, textarea, button) {
   font: inherit;
   color: inherit;
 }
 
-#reading form :is(select, input, textarea) {
+:is(#reading, #guest) form :is(select, input, textarea) {
   max-width: 100%;
   padding: 0;
   border: 0;
@@ -260,35 +263,35 @@ body:has(#doing:target) [href="#doing"] {
   field-sizing: content;
 }
 
-#reading form input[type="file"] {
+:is(#reading, #guest) form input[type="file"] {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-#reading form u {
+:is(#reading, #guest) form u {
   text-underline-offset: 0.16em;
   cursor: pointer;
 }
 
-#reading form :focus-visible + u {
+:is(#reading, #guest) form :focus-visible + u {
   outline: 3px solid;
 }
 
-#reading form ::placeholder {
+:is(#reading, #guest) form ::placeholder {
   color: inherit;
   opacity: 0.6;
 }
 
-#reading form label {
+:is(#reading, #guest) form label {
   display: grid;
   grid-template-columns: 3em minmax(0, 1fr);
   align-items: baseline;
   position: relative;
 }
 
-#reading form textarea {
+:is(#reading, #guest) form textarea {
   width: max(50%, 18rem);
   resize: none;
 }
@@ -297,7 +300,7 @@ body:has(#doing:target) [href="#doing"] {
   vertical-align: top;
 }
 
-#reading form [name="author"] {
+:is(#reading, #guest) form [name="author"] {
   width: auto;
   max-width: max(50%, 18rem);
   vertical-align: bottom;
@@ -326,13 +329,31 @@ body:has(#doing:target) [href="#doing"] {
   min-width: 0;
 }
 
-#reading form button {
+:is(#reading, #guest) form button {
   padding: 0;
   border: 0;
   background: none;
   text-decoration: underline;
   text-underline-offset: 0.16em;
   cursor: pointer;
+}
+
+#guest form {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto) auto;
+  justify-content: start;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  margin-top: 0;
+}
+
+#guest form textarea {
+  width: auto;
+  max-width: 100%;
+}
+
+#guest output {
+  grid-column: 1 / -1;
 }
 
 #people a {
@@ -363,10 +384,18 @@ body:has(#doing:target) [href="#doing"] {
     height: 7rem;
   }
 
+  #guest form {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   .home nav {
     position: static;
     flex-flow: row wrap;
-    gap: 0 1rem;
+    justify-content: space-between;
+    gap: 0 0.4rem;
+    width: 100%;
+    max-width: 24rem;
     margin-bottom: 2rem;
   }
 }
