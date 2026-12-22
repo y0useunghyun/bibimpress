@@ -49,4 +49,6 @@ jobs:
         with:
           path: .
       - if: steps.check.outputs.changed
+        run: sleep 30
+      - if: steps.check.outputs.changed
         uses: actions/deploy-pages@v4
