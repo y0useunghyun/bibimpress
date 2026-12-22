@@ -1,0 +1,52 @@
+name: PDF
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: pages
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: https://bibimpress.com
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pdf.yml/enable"
+          url=$(sed -n "s/^const SUPABASE_URL = '\(.*\)';/\1/p" reading.js)
+          key=$(sed -n "s/^const SUPABASE_KEY = '\(.*\)';/\1/p" reading.js)
+          for query in 'books?select=*&order=id' 'book_comments?select=book,name,body&order=created_at,id' 'guestbook?select=id,name,body&order=id'; do
+            curl -fsS --retry 3 -H "apikey: $key" "$url/rest/v1/$query"
+          done > /tmp/posts.json
+          new="$GITHUB_SHA $(sha256sum < /tmp/posts.json | cut -d' ' -f1)"
+          old=$(curl -fsS "https://bibimpress.com/media/pdf/version.txt?$GITHUB_RUN_ID" || true)
+          echo "$new" > media/pdf/version.txt
+          if [ "$new" != "$old" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.changed
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji
+          python3 -m http.server 8791 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 2
+          CHROME=$(which google-chrome) node make-pdf.mjs
+      - if: steps.check.outputs.changed
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - if: steps.check.outputs.changed
+        uses: actions/deploy-pages@v4
