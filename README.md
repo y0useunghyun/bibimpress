@@ -22,6 +22,8 @@
 
 - 카톡 미리보기는 「비빔프레스」를 크게 쓴 이미지 `media/og.png`(1200×600)와 `og:title`. 설명은 보이지 않는 글자 하나로 비워둔다. 이미지를 바꾸면 카카오 쪽 저장분도 초기화해야 새로 뜬다(developers.kakao.com/tool/clear/og)
 
+- 탭 아이콘: `media/favicon.png`(투명 바탕), 폰 홈 화면용 `media/apple-touch-icon.png`(흰 바탕). 빨강 ㅂ + 초록 ㅣ. 「비빔」 두 글자는 탭 크기에서 뭉개져서 한 글자. 로고가 나오면 바꾼다
+
 ## 새로 추가
 
 - 독서모임: 책 공유 아카이브의 백업 JSON(`raw/project-logs/bibimpress/`)에서 옮긴다. 책마다 `details` 하나. `summary`에 「○○은 「책」(저자, 출판사)을 가져왔다.」, 그 뒤 `span`에 감상, 그 안의 `details`(`id="book-6"`처럼 다음 번호)에 댓글을 「이름: 댓글」로. 문장들은 붙여서 쭉 이어지고, 누르면 그 밑으로 내려가 내용이, 감상 다음 줄의 「댓글」을 누르면 그 밑에 댓글이 이어진다. 다시 누르면 그것만 닫히고, 맨 끝 「전부 닫기」는 한꺼번에 닫는다. 전부 쓴 사람 색. 글은 고치지 않는다. 사진은 `summary` 바로 뒤 `div.photos`에 한 장씩 `label`로. 파일은 `media/books/`, 이름은 t 태환 · s 승현 · h 주희 · a 연미 · y 예슬에 번호(0이 표지). 자르지 않고, 누르면 그 자리에서 커진다. 받은 원본은 `raw/project-logs/bibimpress/photos/`

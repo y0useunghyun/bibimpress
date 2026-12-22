@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const SITE = process.argv[2] ?? 'http://localhost:8791/';
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = new URL('./media/pdf/', import.meta.url);
 const SHAPES = { phone: [390, 844], web: [1440, 900] };
 const MARGIN = 1 / 6;
