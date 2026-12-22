@@ -5,7 +5,7 @@
 주소 두 곳, 내용과 저장소는 같다. 고치면 둘 다 올린다.
 
 - https://bibimpress.vercel.app — 이 폴더에서 `npx vercel deploy --prod`
-- https://youseunghyun.com/bibimpress/ — `git push`
+- https://bibimpress.com — `git push` (GitHub Pages, 대표 주소. 도메인은 Cloudflare 등록, DNS only. `CNAME` 파일은 지우지 않는다). youseunghyun.com/bibimpress 는 여기로 넘어온다
 
 ## 페이지
 
